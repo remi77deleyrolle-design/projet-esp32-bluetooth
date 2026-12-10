@@ -1,0 +1,765 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GRN - Mairie de Melun : découverte de la ville et présentation du banc intelligent.">
+<title>GRN - Mairie de Melun | Banc intelligent</title>
+
+<style>
+:root {
+  --navy:#10243b;
+  --blue:#1769aa;
+  --light:#eaf4fb;
+  --orange:#f0a34a;
+  --text:#263445;
+  --muted:#64748b;
+  --bg:#f4f7fb;
+  --green:#16865b;
+  --red:#c44747;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth}
+
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.6;
+}
+
+header {
+  background:var(--navy);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 3px 15px #0002;
+}
+
+.nav {
+  max-width:1150px;
+  margin:auto;
+  padding:15px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.logo {
+  font-size:21px;
+  font-weight:800;
+}
+
+.logo span {color:var(--orange)}
+
+nav {display:flex;gap:20px;flex-wrap:wrap}
+
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+}
+
+nav a:hover {color:var(--orange)}
+
+.hero {
+  background:linear-gradient(115deg,#0a1e35,#1769aa);
+  color:white;
+  padding:95px 22px;
+}
+
+.hero-content {max-width:1100px;margin:auto}
+
+.hero-label {
+  color:#ffd39a;
+  text-transform:uppercase;
+  font-weight:bold;
+  letter-spacing:2px;
+  font-size:13px;
+}
+
+.hero h1 {
+  font-size:clamp(36px,6vw,65px);
+  line-height:1.1;
+  max-width:800px;
+  margin:20px 0;
+}
+
+.hero p {
+  max-width:680px;
+  font-size:18px;
+  color:#e2edf7;
+  margin-bottom:30px;
+}
+
+.button {
+  display:inline-block;
+  border:0;
+  border-radius:9px;
+  padding:13px 20px;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+  text-decoration:none;
+  transition:.2s;
+}
+
+.button:hover {transform:translateY(-2px)}
+.button:disabled {opacity:.5;cursor:not-allowed;transform:none}
+
+.primary {background:var(--orange);color:#17283b}
+.blue {background:var(--blue);color:white}
+.dark {background:var(--navy);color:white}
+.light-button {background:var(--light);color:var(--navy)}
+.danger {background:#fae9e9;color:var(--red)}
+
+main {
+  max-width:1150px;
+  margin:auto;
+  padding:55px 22px;
+}
+
+section {
+  scroll-margin-top:90px;
+  margin-bottom:75px;
+}
+
+.heading {margin-bottom:28px}
+
+.heading small {
+  color:var(--blue);
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+}
+
+.heading h2 {
+  color:var(--navy);
+  font-size:clamp(27px,4vw,38px);
+  margin:7px 0;
+}
+
+.heading p {color:var(--muted);max-width:750px}
+
+.intro-grid {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:25px;
+}
+
+.intro-text,.info-card,.place-card,.bluetooth-card,.map-card {
+  background:white;
+  border:1px solid #dce5ee;
+  border-radius:16px;
+  box-shadow:0 12px 35px #10243b10;
+}
+
+.intro-text {padding:30px}
+.intro-text h3 {color:var(--navy);margin-bottom:12px}
+.intro-text p {color:var(--muted);margin-bottom:12px}
+
+.info-card {padding:26px;background:var(--light)}
+.info-card h3 {margin-bottom:15px;color:var(--navy)}
+.info-card ul {padding-left:20px}
+.info-card li {margin:9px 0}
+
+.places-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+}
+
+.place-card {overflow:hidden}
+
+.place-card img {
+  width:100%;
+  height:245px;
+  object-fit:cover;
+  display:block;
+  background:#dce5ee;
+}
+
+.place-content {padding:20px}
+.place-content h3 {color:var(--navy);font-size:21px;margin-bottom:8px}
+.place-content p {color:var(--muted);margin-bottom:12px}
+
+.photo-credit {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+  border-top:1px solid #dce5ee;
+  padding-top:10px;
+}
+
+.map-card {overflow:hidden}
+.map-card iframe {width:100%;height:420px;border:0;display:block}
+.map-caption {padding:18px 22px;color:var(--muted)}
+
+.bluetooth-card {padding:28px}
+.bluetooth-intro {color:var(--muted);margin-bottom:22px}
+
+.connection-row {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.status {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 13px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:bold;
+  background:#edf1f5;
+  color:var(--muted);
+}
+
+.status:before {
+  content:"";
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#94a3b8;
+}
+
+.status.connected {background:#e3f6ed;color:var(--green)}
+.status.connected:before {background:var(--green)}
+.status.error {background:#fae9e9;color:var(--red)}
+.status.error:before {background:var(--red)}
+
+.sensor-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin:22px 0;
+}
+
+.sensor {background:var(--light);border-radius:13px;padding:22px}
+.sensor-label {color:var(--muted);font-size:13px;font-weight:bold}
+.sensor-value {color:var(--navy);font-size:38px;font-weight:800}
+.sensor-value span {font-size:17px;font-weight:normal}
+
+.commands {display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+
+.command-form {display:flex;gap:10px;margin-top:18px}
+
+input {
+  min-width:0;
+  flex:1;
+  padding:13px;
+  border:1px solid #dce5ee;
+  border-radius:9px;
+  font-size:14px;
+}
+
+.console {
+  background:#101c2a;
+  color:#bde8cf;
+  padding:18px;
+  border-radius:12px;
+  margin-top:22px;
+  min-height:125px;
+  max-height:240px;
+  overflow-y:auto;
+  font-family:Consolas,monospace;
+  font-size:12px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.console-title {
+  color:white;
+  font-weight:bold;
+  margin-bottom:10px;
+  font-family:Arial,sans-serif;
+}
+
+.note {
+  background:#fff7e9;
+  border-left:4px solid var(--orange);
+  padding:16px 18px;
+  border-radius:8px;
+  color:#65461e;
+  font-size:13px;
+  margin-top:20px;
+}
+
+footer {
+  background:var(--navy);
+  color:#d8e3ee;
+  padding:35px 22px;
+  text-align:center;
+}
+
+footer strong {color:white}
+footer p {font-size:13px;margin:6px 0}
+
+@media(max-width:750px) {
+  .nav {align-items:flex-start;flex-direction:column}
+  .intro-grid,.places-grid {grid-template-columns:1fr}
+  .hero {padding:70px 22px}
+  .sensor-grid {grid-template-columns:1fr 1fr}
+  .bluetooth-card {padding:20px}
+  .command-form {flex-direction:column}
+  .map-card iframe {height:330px}
+}
+
+@media(max-width:420px) {
+  nav {gap:10px}
+  nav a {font-size:12px}
+  .sensor-value {font-size:30px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">GRN <span>MAIRIE DE MELUN</span></div>
+    <nav>
+      <a href="#accueil">Accueil</a>
+      <a href="#ville">La ville</a>
+      <a href="#lieux">Lieux</a>
+      <a href="#carte">Carte</a>
+      <a href="#banc">Banc intelligent</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <div class="hero-label">GRN · Mairie de Melun</div>
+    <h1>La ville de Melun connectée à ses habitants.</h1>
+    <p>
+      Découvrez Melun et son patrimoine, puis expérimentez
+      les services numériques proposés par notre banc intelligent.
+    </p>
+    <a class="button primary" href="#lieux">Découvrir Melun</a>
+    <a class="button light-button" href="#banc">Découvrir le banc intelligent</a>
+  </div>
+</section>
+
+<main>
+
+<section id="ville">
+  <div class="heading">
+    <small>Seine-et-Marne · Île-de-France</small>
+    <h2>Bienvenue à Melun</h2>
+    <p>Une ville au patrimoine historique important, située au bord de la Seine.</p>
+  </div>
+
+  <div class="intro-grid">
+    <div class="intro-text">
+      <h3>Une ville entre histoire et modernité</h3>
+      <p>
+        Melun est une commune française située en Seine-et-Marne,
+        en région Île-de-France. Elle est traversée par la Seine
+        et possède un patrimoine architectural et culturel remarquable.
+      </p>
+      <p>
+        Son centre historique, ses monuments, ses quais et ses espaces
+        publics participent à son identité. La ville est également
+        un important pôle de transport et de services du département.
+      </p>
+      <p>
+        Ce projet associe la découverte de Melun à un service numérique :
+        un banc intelligent permettant d'expérimenter une communication
+        sans fil avec les utilisateurs.
+      </p>
+    </div>
+
+    <aside class="info-card">
+      <h3>Melun en quelques mots</h3>
+      <ul>
+        <li>Département : Seine-et-Marne (77)</li>
+        <li>Région : Île-de-France</li>
+        <li>Fleuve : la Seine</li>
+        <li>Monument : collégiale Notre-Dame</li>
+        <li>Transport : gare de Melun</li>
+        <li>Patrimoine : centre historique et quais</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section id="lieux">
+  <div class="heading">
+    <small>Patrimoine et découverte</small>
+    <h2>Quelques lieux emblématiques</h2>
+    <p>Découvrez quelques endroits de Melun à travers des photographies publiées sur Wikimedia Commons.</p>
+  </div>
+
+  <div class="places-grid">
+
+    <article class="place-card">
+      <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Melun_-_coll%C3%A9giale_%282023%29.jpg?width=1000"
+        alt="Collégiale Notre-Dame de Melun"
+        loading="lazy">
+      <div class="place-content">
+        <h3>La collégiale Notre-Dame</h3>
+        <p>Située sur l'île Saint-Étienne, la collégiale Notre-Dame est un monument historique majeur de Melun.</p>
+        <small class="photo-credit">
+          Photo : Matgrt ·
+          <a href="https://commons.wikimedia.org/wiki/File:Melun_-_coll%C3%A9giale_%282023%29.jpg" target="_blank" rel="noopener">Source et licence CC BY 4.0</a>
+        </small>
+      </div>
+    </article>
+
+    <article class="place-card">
+      <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Melun_Bords_de_Seine_373.jpg?width=1000"
+        alt="Bords de Seine à Melun"
+        loading="lazy">
+      <div class="place-content">
+        <h3>Les bords de Seine</h3>
+        <p>La Seine traverse Melun et offre des paysages qui participent au charme de la ville.</p>
+        <small class="photo-credit">
+          Photo : GFreihalter ·
+          <a href="https://commons.wikimedia.org/wiki/File:Melun_Bords_de_Seine_373.jpg" target="_blank" rel="noopener">Source et licence CC BY-SA 3.0</a>
+        </small>
+      </div>
+    </article>
+
+    <article class="place-card">
+      <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Melun_H%C3%B4tel_de_Ville_68.JPG?width=1000"
+        alt="Hôtel de ville de Melun"
+        loading="lazy">
+      <div class="place-content">
+        <h3>L'hôtel de ville</h3>
+        <p>L'hôtel de ville est situé dans le centre de Melun et fait partie du patrimoine architectural de la commune.</p>
+        <small class="photo-credit">
+          Photo : GFreihalter ·
+          <a href="https://commons.wikimedia.org/wiki/File:Melun_H%C3%B4tel_de_Ville_68.JPG" target="_blank" rel="noopener">Source et licence CC BY-SA 3.0</a>
+        </small>
+      </div>
+    </article>
+
+    <article class="place-card">
+      <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%A9gio_2N_%E2%80%94_gare_de_Melun.jpg?width=1000"
+        alt="Train à la gare de Melun"
+        loading="lazy">
+      <div class="place-content">
+        <h3>La gare de Melun</h3>
+        <p>La gare permet notamment de relier Melun à Paris et à plusieurs villes de la région.</p>
+        <small class="photo-credit">
+          Photo : Skililipappa ·
+          <a href="https://commons.wikimedia.org/wiki/File:R%C3%A9gio_2N_%E2%80%94_gare_de_Melun.jpg" target="_blank" rel="noopener">Source et licence CC BY-SA 4.0</a>
+        </small>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="carte">
+  <div class="heading">
+    <small>Localisation</small>
+    <h2>Melun sur la carte</h2>
+    <p>Retrouvez la ville et situez ses principaux quartiers.</p>
+  </div>
+
+  <div class="map-card">
+    <iframe
+      title="Carte Google Maps de Melun"
+      src="https://www.google.com/maps?q=Melun%2C%20France&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen>
+    </iframe>
+    <div class="map-caption">
+      Carte de localisation de Melun, en Seine-et-Marne.
+      <a href="https://www.google.com/maps/search/?api=1&query=Melun%2C+France" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<section id="banc">
+  <div class="heading">
+    <small>Service numérique</small>
+    <h2>Le banc intelligent</h2>
+    <p>
+      Découvrez une interface de communication sans fil permettant
+      d'interagir avec le banc intelligent et de consulter les informations
+      qu'il transmet.
+    </p>
+  </div>
+
+  <div class="bluetooth-card">
+    <p class="bluetooth-intro">
+      Activez le Bluetooth de votre appareil, puis cliquez sur
+      « Connecter le banc intelligent ». Sélectionnez le dispositif
+      dans la liste des appareils détectés.
+    </p>
+
+    <div class="connection-row">
+      <span class="status" id="connectionStatus">Non connecté</span>
+      <button class="button blue" id="connectButton">Connecter le banc intelligent</button>
+      <button class="button danger" id="disconnectButton" disabled>Déconnecter</button>
+    </div>
+
+    <div class="sensor-grid">
+      <div class="sensor">
+        <div class="sensor-label">Température</div>
+        <div class="sensor-value"><span id="temperature">--</span> <span>°C</span></div>
+      </div>
+
+      <div class="sensor">
+        <div class="sensor-label">Humidité</div>
+        <div class="sensor-value"><span id="humidity">--</span> <span>%</span></div>
+      </div>
+    </div>
+
+    <h3>Commandes rapides</h3>
+
+    <div class="commands">
+      <button class="button light-button" data-command="PING">Tester la connexion</button>
+      <button class="button light-button" data-command="GET_DATA">Demander les données</button>
+      <button class="button light-button" data-command="STATUS">État du banc</button>
+    </div>
+
+    <h3>Envoyer une commande personnalisée</h3>
+
+    <form class="command-form" id="commandForm">
+      <input type="text" id="customCommand" placeholder="Saisir une commande" autocomplete="off">
+      <button type="submit" class="button dark">Envoyer</button>
+    </form>
+
+    <div class="console">
+      <div class="console-title">Console de communication</div>
+      <div id="consoleOutput">En attente du banc intelligent...</div>
+    </div>
+
+    <div class="note">
+      <strong>Information :</strong>
+      la connexion nécessite un navigateur compatible Web Bluetooth,
+      comme Chrome ou Edge, et une connexion HTTPS. Le dispositif doit
+      être allumé et configuré pour accepter la communication Bluetooth.
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>GRN – MAIRIE DE MELUN</strong></p>
+  <p>Projet de banc intelligent et de services numériques aux utilisateurs.</p>
+  <p>Photographies : Wikimedia Commons — crédits et licences indiqués sous chaque image.</p>
+</footer>
+
+<script>
+"use strict";
+
+// Identifiants Bluetooth du dispositif.
+// Ces valeurs restent techniques et ne sont pas affichées aux visiteurs.
+
+const SERVICE_UUID = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
+const RX_UUID = "6e400002-b5a3-f393-e0a9-e50e24dcca9e";
+const TX_UUID = "6e400003-b5a3-f393-e0a9-e50e24dcca9e";
+
+let bluetoothDevice = null;
+let bluetoothServer = null;
+let rxCharacteristic = null;
+let txCharacteristic = null;
+
+const connectButton = document.getElementById("connectButton");
+const disconnectButton = document.getElementById("disconnectButton");
+const connectionStatus = document.getElementById("connectionStatus");
+const consoleOutput = document.getElementById("consoleOutput");
+const temperatureDisplay = document.getElementById("temperature");
+const humidityDisplay = document.getElementById("humidity");
+
+function log(message) {
+  const time = new Date().toLocaleTimeString("fr-FR");
+  consoleOutput.textContent += "\n[" + time + "] " + message;
+  consoleOutput.parentElement.scrollTop =
+    consoleOutput.parentElement.scrollHeight;
+}
+
+function setStatus(message, type = "") {
+  connectionStatus.textContent = message;
+  connectionStatus.className = "status " + type;
+}
+
+function updateButtons(connected) {
+  connectButton.disabled = connected;
+  disconnectButton.disabled = !connected;
+}
+
+function handleDisconnection() {
+  rxCharacteristic = null;
+  txCharacteristic = null;
+  bluetoothServer = null;
+
+  setStatus("Non connecté");
+  updateButtons(false);
+  log("Connexion avec le banc intelligent interrompue.");
+}
+
+async function connectBluetooth() {
+  if (!navigator.bluetooth) {
+    setStatus("Bluetooth non disponible", "error");
+    log("Utilisez Chrome ou Edge sur une connexion HTTPS.");
+    return;
+  }
+
+  try {
+    setStatus("Recherche du banc...", "");
+    log("Recherche d'un dispositif Bluetooth...");
+
+    bluetoothDevice = await navigator.bluetooth.requestDevice({
+      filters: [{ services: [SERVICE_UUID] }]
+    });
+
+    bluetoothDevice.addEventListener(
+      "gattserverdisconnected",
+      handleDisconnection
+    );
+
+    log("Dispositif sélectionné : " +
+      (bluetoothDevice.name || "Nom non communiqué"));
+
+    setStatus("Connexion en cours...");
+
+    bluetoothServer = await bluetoothDevice.gatt.connect();
+
+    const service = await bluetoothServer.getPrimaryService(SERVICE_UUID);
+
+    rxCharacteristic = await service.getCharacteristic(RX_UUID);
+    txCharacteristic = await service.getCharacteristic(TX_UUID);
+
+    await txCharacteristic.startNotifications();
+
+    txCharacteristic.addEventListener(
+      "characteristicvaluechanged",
+      handleBluetoothData
+    );
+
+    setStatus("Banc intelligent connecté", "connected");
+    updateButtons(true);
+
+    log("Connexion Bluetooth établie.");
+    log("Réception des informations activée.");
+
+    await sendCommand("GET_DATA");
+
+  } catch (error) {
+    console.error(error);
+    setStatus("Connexion impossible", "error");
+    updateButtons(false);
+    log("Erreur : " + error.message);
+  }
+}
+
+async function disconnectBluetooth() {
+  if (bluetoothDevice && bluetoothDevice.gatt.connected) {
+    bluetoothDevice.gatt.disconnect();
+  } else {
+    handleDisconnection();
+  }
+}
+
+async function sendCommand(command) {
+  if (!rxCharacteristic) {
+    log("Impossible d'envoyer : aucune connexion active.");
+    return;
+  }
+
+  try {
+    const data = new TextEncoder().encode(command + "\n");
+
+    if (rxCharacteristic.properties.write) {
+      await rxCharacteristic.writeValueWithResponse(data);
+    } else if (rxCharacteristic.properties.writeWithoutResponse) {
+      await rxCharacteristic.writeValueWithoutResponse(data);
+    } else {
+      throw new Error("Écriture non autorisée sur la caractéristique RX.");
+    }
+
+    log("Commande envoyée : " + command);
+
+  } catch (error) {
+    log("Erreur d'envoi : " + error.message);
+  }
+}
+
+function handleBluetoothData(event) {
+  const value = event.target.value;
+
+  const bytes = new Uint8Array(
+    value.buffer,
+    value.byteOffset,
+    value.byteLength
+  );
+
+  const receivedText = new TextDecoder().decode(bytes).trim();
+
+  if (!receivedText) return;
+
+  log("Reçu : " + receivedText);
+
+  try {
+    const data = JSON.parse(receivedText);
+
+    if (data.temperature !== undefined) {
+      temperatureDisplay.textContent = data.temperature;
+    }
+
+    if (data.humidity !== undefined) {
+      humidityDisplay.textContent = data.humidity;
+    }
+
+  } catch (error) {
+    // Les messages non JSON restent visibles dans la console.
+  }
+}
+
+connectButton.addEventListener("click", connectBluetooth);
+disconnectButton.addEventListener("click", disconnectBluetooth);
+
+document.querySelectorAll("[data-command]").forEach(button => {
+  button.addEventListener("click", () => {
+    sendCommand(button.dataset.command);
+  });
+});
+
+document.getElementById("commandForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const input = document.getElementById("customCommand");
+  const command = input.value.trim();
+
+  if (!command) {
+    log("Saisissez une commande avant l'envoi.");
+    return;
+  }
+
+  await sendCommand(command);
+  input.value = "";
+});
+
+if (!navigator.bluetooth) {
+  setStatus("Bluetooth non disponible", "error");
+  log("Ouvrez ce site avec Chrome ou Edge sur un appareil compatible.");
+} else {
+  log("Interface prête. En attente du banc intelligent.");
+}
+</script>
+
+</body>
+</html>
